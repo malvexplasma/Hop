@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hop — True Offline File Transfer</title>
+    <meta
+      name="description"
+      content="Free, true offline file transfer between Android and Linux over local Wi-Fi, Wi-Fi Direct, or USB. No internet, no cloud, no account."
+    />
+    <meta name="theme-color" content="#060606" id="meta-theme-color" />
+    <meta property="og:title" content="Hop — True Offline File Transfer" />
+    <meta
+      property="og:description"
+      content="Send files and clipboards directly between Android and Linux over local Wi-Fi, Wi-Fi Direct, or USB — no internet, no cloud, no account."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="./assets/hop-icon.png" />
+    <link rel="apple-touch-icon" href="./assets/hop-icon.png" />
+
+    <script>
+      (function () {
+        var storageKey = 'hop-theme';
+        var theme = null;
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved === 'dark' || saved === 'light') {
+            theme = saved;
+          }
+        } catch (err) {}
+        if (!theme) {
+          theme =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#060606' : '#F6F6F6');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="nav-left">
+          <a class="brand" href="#" aria-label="Hop home">
+            <img
+              class="brand-icon"
+              src="./assets/hop-mark.png"
+              alt=""
+              width="20"
+              height="20"
+            />
+            <span class="brand-name">Hop</span>
+          </a>
+          <span class="version-pill" id="nav-version">v0.9.0</span>
+        </div>
+
+        <nav class="nav-right" aria-label="Primary">
+          <a class="nav-link" href="#downloads">Downloads</a>
+          <a class="nav-link" href="#features">Features</a>
+          <a
+            class="nav-link"
+            href="https://github.com/malvexplasma/Hop/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Releases
+          </a>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            aria-pressed="true"
+            title="Switch theme"
+          >
+            <svg
+              class="theme-icon theme-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg
+              class="theme-icon theme-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+              ></path>
+            </svg>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Free &middot; True offline &middot; Android &amp; Linux</span>
+          </div>
+
+          <h1 class="hero-title">True offline file transfer.</h1>
+
+          <p class="hero-lead">
+            Send files and clipboards directly between Android and Linux over
+            local Wi-Fi, Wi-Fi Direct, or USB &mdash; no internet, no cloud, no
+            account.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              id="hero-apk-btn"
+              href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-arm64-v8a.apk"
+            >
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Android APK</span>
+            </a>
+
+            <a class="btn btn-secondary" href="#downloads">
+              <span>All downloads</span>
+              <svg
+                class="btn-icon btn-icon-sm"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-meta" id="hero-release-meta">
+            v0.9.0 &middot; hop-arm64-v8a.apk &middot; Direct from GitHub Releases
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="downloads" aria-labelledby="downloads-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-eyebrow">Direct from GitHub Releases</span>
+              <div class="section-title-row">
+                <h2 id="downloads-heading">Downloads</h2>
+                <span class="release-badge" id="release-meta" hidden></span>
+              </div>
+            </div>
+            <a
+              class="text-link"
+              id="release-notes-link"
+              href="https://github.com/malvexplasma/Hop/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Release notes &rarr;
+            </a>
+          </div>
+
+          <div class="notice-banner" id="release-notice" role="status" hidden>
+            <svg
+              class="notice-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p>
+              No GitHub Release has been published yet. Download buttons link to
+              the Releases page and will activate automatically once the first
+              release is published.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <article class="card platform-card" data-platform="android">
+              <div class="platform-head">
+                <div class="platform-identity">
+                  <div class="icon-chip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M17.523 15.3414a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-11.046 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.137 8.95a11.79 11.79 0 0 0-10.274 0L4.841 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="platform-title">Android</h3>
+                    <p class="platform-subtitle">Android 8.0+ &middot; Direct APK</p>
+                  </div>
+                </div>
+                <span class="device-pill" hidden>Your device</span>
+              </div>
+
+              <div class="platform-actions">
+                <a
+                  class="dl-primary dl-primary-accent"
+                  id="dl-arm64"
+                  href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-arm64-v8a.apk"
+                >
+                  <div class="dl-copy">
+                    <span class="dl-label">Download APK (arm64-v8a)</span>
+                    <span class="dl-meta" id="meta-arm64"
+                      >Recommended &middot; Most phones</span
+                    >
+                  </div>
+                  <svg
+                    class="dl-arrow"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </a>
+
+                <div class="dl-secondary-list">
+                  <a
+                    class="dl-row"
+                    id="dl-armv7"
+                    href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-armeabi-v7a.apk"
+                  >
+                    <span class="dl-row-label">32-bit ARM (armeabi-v7a)</span>
+                    <span class="dl-row-meta" id="meta-armv7">.apk</span>
+                  </a>
+
+                  <a
+                    class="dl-row"
+                    id="dl-universal"
+                    href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-universal.apk"
+                    hidden
+                  >
+                    <span class="dl-row-label">Universal APK</span>
+                    <span class="dl-row-meta" id="meta-universal">.apk</span>
+                  </a>
+                </div>
+              </div>
+
+              <p class="platform-note">
+                Open the downloaded <code>.apk</code> and allow &ldquo;Install
+                unknown apps&rdquo; if prompted.
+              </p>
+            </article>
+
+            <article class="card platform-card" data-platform="linux">
+              <div class="platform-head">
+                <div class="platform-identity">
+                  <div class="icon-chip" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="platform-title">Linux</h3>
+                    <p class="platform-subtitle">
+                      x86_64 &middot; AppImage or portable zip
+                    </p>
+                  </div>
+                </div>
+                <span class="device-pill" hidden>Your device</span>
+              </div>
+
+              <div class="platform-actions">
+                <a
+                  class="dl-primary"
+                  id="dl-appimage"
+                  href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-x86_64.AppImage"
+                >
+                  <div class="dl-copy">
+                    <span class="dl-label">Download AppImage</span>
+                    <span class="dl-meta" id="meta-appimage"
+                      >hop-x86_64.AppImage</span
+                    >
+                  </div>
+                  <svg
+                    class="dl-arrow"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </a>
+
+                <div class="dl-secondary-list">
+                  <a
+                    class="dl-row"
+                    id="dl-linux-zip"
+                    href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-linux-x64.zip"
+                  >
+                    <span class="dl-row-label">Portable archive (.zip)</span>
+                    <span class="dl-row-meta" id="meta-linux-zip">.zip</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="cmd-box">
+                <code class="cmd-text" id="linux-cmd"
+                  >chmod +x hop-x86_64.AppImage &amp;&amp; ./hop-x86_64.AppImage</code
+                >
+                <button
+                  class="copy-btn"
+                  id="copy-cmd"
+                  type="button"
+                  aria-label="Copy AppImage launch command"
+                >
+                  <svg
+                    class="copy-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    ></path>
+                  </svg>
+                  <span id="copy-label">Copy</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="card extra-assets" id="extra-assets" hidden>
+            <h3 class="extra-assets-title">Other release files</h3>
+            <div class="extra-assets-list" id="extra-assets-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-eyebrow">Built for privacy &amp; speed</span>
+              <h2 id="features-heading">How Hop works</h2>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                  <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
+                  <path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path>
+                  <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
+                  <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path>
+                  <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Zero Cloud, Zero Account</h3>
+              <p class="feature-desc">
+                Direct peer-to-peer transfers over your local network or cable
+                with no internet or file-size limits.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Verified TLS Encryption</h3>
+              <p class="feature-desc">
+                Self-signed TLS with 12-digit pairing confirmation, pinned
+                device fingerprints, and BLAKE3 verification.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3z"></path>
+                  <path d="M20 14v.01"></path>
+                  <path d="M14 20h3"></path>
+                  <path d="M20 17v3"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Campus &amp; Locked-Down Wi-Fi</h3>
+              <p class="feature-desc">
+                UDP broadcast discovery backed up by QR code bootstrap,
+                remembered address re-probing, and <code>/24</code> subnet sweep.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                  <path
+                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                  ></path>
+                  <path d="m9 14 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Multi-Transport &amp; Clipboard</h3>
+              <p class="feature-desc">
+                Works over LAN, Wi-Fi Direct, and USB (AOA), with background
+                clipboard sync via <code>hopd</code>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-pill">
+            <img
+              class="footer-icon"
+              src="./assets/hop-mark.png"
+              alt=""
+              width="14"
+              height="14"
+            />
+            <span>Hop</span>
+          </span>
+          <span>&middot; True offline file transfer</span>
+        </div>
+
+        <div class="footer-links">
+          <a
+            href="https://github.com/malvexplasma/Hop/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Releases
+          </a>
+          <a
+            href="https://github.com/malvexplasma/Hop/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Report an Issue
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
