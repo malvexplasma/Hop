@@ -46,18 +46,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="hero-grid" aria-hidden="true"></div>
     <div class="ambient-glow" aria-hidden="true"></div>
 
-    <header class="nav">
-      <div class="container nav-inner">
+    <!-- ── Floating Glass Pill Navbar ─────────────────────────────────────── -->
+    <header class="nav-wrap">
+      <div class="nav-pill">
         <div class="nav-left">
-          <a class="brand" href="#" aria-label="Hop home">
+          <a class="brand" href="#top" aria-label="Hop home">
             <img
               class="brand-icon"
               src="./assets/hop-mark.png"
@@ -70,17 +72,14 @@
           <span class="version-pill" id="nav-version">v0.9.0</span>
         </div>
 
-        <nav class="nav-right" aria-label="Primary">
-          <a class="nav-link" href="#downloads">Downloads</a>
-          <a class="nav-link" href="#features">Features</a>
-          <a
-            class="nav-link"
-            href="https://github.com/malvexplasma/Hop/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Releases
-          </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link" href="#features" data-nav-link="features">Features</a>
+          <a class="nav-link" href="#downloads" data-nav-link="downloads">Downloads</a>
+          <a class="nav-link" href="#guide" data-nav-link="guide">Guide</a>
+          <a class="nav-link" href="#faq" data-nav-link="faq">FAQ</a>
+        </nav>
+
+        <div class="nav-right">
           <button
             class="theme-toggle"
             id="theme-toggle"
@@ -119,36 +118,40 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path
-                d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
-              ></path>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
             <span class="theme-label" id="theme-label">Dark</span>
           </button>
-        </nav>
+
+          <a class="nav-cta" href="#downloads">Download</a>
+        </div>
       </div>
     </header>
 
-    <main>
+    <main id="top">
+      <!-- ── Hero & Layered App Showcase ──────────────────────────────────── -->
       <section class="hero">
         <div class="container hero-inner">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Free &middot; True offline &middot; Android &amp; Linux</span>
-          </div>
+          <a class="announce-pill" href="#mini-popup">
+            <span class="new-badge">New</span>
+            <span>v0.9.0 Beta &middot; Live mini popup &amp; clipboard sync &rarr;</span>
+          </a>
 
-          <h1 class="hero-title">True offline file transfer.</h1>
+          <h1 class="hero-title">
+            <span class="title-solid">Drop the cloud.</span>
+            <span class="title-gradient">Keep the speed.</span>
+          </h1>
 
           <p class="hero-lead">
-            Send files and clipboards directly between Android and Linux over
-            local Wi-Fi, Wi-Fi Direct, or USB &mdash; no internet, no cloud, no
-            account.
+            True offline file and clipboard transfer between Android and Linux
+            over local Wi-Fi, Wi-Fi Direct, or USB &mdash; no internet, no
+            account, no file-size limits.
           </p>
 
           <div class="hero-actions">
             <a
               class="btn btn-primary"
-              id="hero-apk-btn"
+              id="hero-primary-btn"
               href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-arm64-v8a.apk"
             >
               <svg
@@ -165,41 +168,403 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Download Android APK</span>
+              <span id="hero-primary-label">Download Android APK</span>
             </a>
 
             <a class="btn btn-secondary" href="#downloads">
               <span>All downloads</span>
-              <svg
-                class="btn-icon btn-icon-sm"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <polyline points="19 12 12 19 5 12"></polyline>
-              </svg>
+            </a>
+
+            <a class="btn btn-secondary" href="#guide">
+              <span>Install guide</span>
             </a>
           </div>
 
           <p class="hero-meta" id="hero-release-meta">
             v0.9.0 &middot; hop-arm64-v8a.apk &middot; Direct from GitHub Releases
           </p>
+
+          <ul class="trust-row" aria-label="Highlights">
+            <li class="trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Free &middot; No ads or tracking</span>
+            </li>
+            <li class="trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Android &amp; Linux</span>
+            </li>
+            <li class="trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Verified TLS + BLAKE3</span>
+            </li>
+          </ul>
+
+          <div class="hero-showcase">
+            <div class="showcase-stage">
+              <div class="showcase-main">
+                <img
+                  class="shot-img shot-dark"
+                  src="./assets/desktop-dark.png"
+                  alt="Hop desktop app in dark mode showing nearby OnePlus phone on Linux"
+                  width="680"
+                  height="440"
+                />
+                <img
+                  class="shot-img shot-light"
+                  src="./assets/desktop-light.png"
+                  alt="Hop desktop app in light mode showing nearby OnePlus phone on Linux"
+                  width="680"
+                  height="440"
+                />
+              </div>
+
+              <div class="showcase-popup">
+                <img
+                  class="shot-img shot-dark"
+                  src="./assets/popup-progress-dark.png"
+                  alt="Hop dark mini popup showing live 35.2 MB/s incoming file progress"
+                  width="368"
+                  height="94"
+                />
+                <img
+                  class="shot-img shot-light"
+                  src="./assets/popup-incoming-light.png"
+                  alt="Hop light mini popup showing incoming file prompt with Accept and Decline buttons"
+                  width="368"
+                  height="132"
+                />
+              </div>
+            </div>
+
+            <button
+              class="showcase-preview-btn"
+              id="showcase-theme-btn"
+              type="button"
+            >
+              <svg
+                class="preview-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v18"></path>
+                <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+              </svg>
+              <span id="showcase-theme-label">Preview Light theme</span>
+            </button>
+          </div>
         </div>
       </section>
 
+      <!-- ── Key Highlights Strip ─────────────────────────────────────────── -->
+      <section class="stats-section" aria-label="Key highlights">
+        <div class="container">
+          <div class="stats-strip">
+            <div class="stat-item">
+              <span class="stat-value">0 bytes</span>
+              <span class="stat-label">Sent to any cloud server</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">3 routes</span>
+              <span class="stat-label">LAN, Wi-Fi Direct &amp; USB</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">12-digit</span>
+              <span class="stat-label">TLS pairing &amp; pinned keys</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">Any size</span>
+              <span class="stat-label">Files, folders &amp; clipboards</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Features ─────────────────────────────────────────────────────── -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-header-stack">
+            <span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Features</span>
+            <h2 id="features-heading">Built for fast, local transfers.</h2>
+          </div>
+
+          <!-- Alternating Row 1: Mini Popup Showcase -->
+          <div class="feature-row" id="mini-popup">
+            <div class="feature-row-copy">
+              <span class="mini-eyebrow">Mini popup</span>
+              <h3>Accept, track, or copy without switching windows.</h3>
+              <p>
+                A lightweight floating popup keeps every incoming file, live
+                transfer speed, and clipboard snippet a single click away &mdash;
+                even when Hop's main window is closed.
+              </p>
+              <ul class="check-list">
+                <li>Live progress fill and real-time MB/s throughput</li>
+                <li>One-click incoming file accept/decline &amp; clipboard copy</li>
+                <li>Automatic low-storage warning before your disk fills up</li>
+              </ul>
+            </div>
+
+            <div class="feature-row-visual">
+              <div class="tab-bar" role="tablist" aria-label="Mini popup states">
+                <button
+                  class="tab-pill is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-popup-tab="progress"
+                >
+                  Live progress
+                </button>
+                <button
+                  class="tab-pill"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-popup-tab="incoming"
+                >
+                  Incoming
+                </button>
+                <button
+                  class="tab-pill"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-popup-tab="clipboard"
+                >
+                  Clipboard
+                </button>
+                <button
+                  class="tab-pill"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-popup-tab="low-storage"
+                >
+                  Low storage
+                </button>
+              </div>
+
+              <div class="card popup-stage" id="popup-stage" data-stage-tone="dark">
+                <div class="popup-frame">
+                  <img
+                    id="popup-stage-img"
+                    src="./assets/popup-progress-dark.png"
+                    alt="Hop mini popup showing live 35.2 MB/s transfer progress"
+                    width="368"
+                    height="94"
+                  />
+                </div>
+                <p class="stage-caption" id="popup-stage-caption">
+                  Live transfer fill with speed pill &mdash; 668.3 MB of 836.7 MB at 35.2 MB/s.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alternating Row 2: Multi-Transport Route Explorer -->
+          <div class="feature-row feature-row-reverse">
+            <div class="feature-row-visual">
+              <div class="tab-bar" role="tablist" aria-label="Transfer routes">
+                <button
+                  class="tab-pill is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-route-tab="wifi"
+                >
+                  Local Wi-Fi
+                </button>
+                <button
+                  class="tab-pill"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-route-tab="wifi-direct"
+                >
+                  Wi-Fi Direct
+                </button>
+                <button
+                  class="tab-pill"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-route-tab="usb"
+                >
+                  USB (AOA)
+                </button>
+                <button
+                  class="tab-pill"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-route-tab="locked-down"
+                >
+                  Locked-Down Wi-Fi
+                </button>
+              </div>
+
+              <div class="card route-card">
+                <div class="route-card-top">
+                  <div class="route-peer">
+                    <span class="route-peer-dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="route-peer-name">OnePlus &harr; Fedora</span>
+                      <span class="route-peer-sub" id="route-method">UDP broadcast &middot; port 45454</span>
+                    </div>
+                  </div>
+                  <span class="route-badge" id="route-badge">LAN</span>
+                </div>
+
+                <div class="route-metrics">
+                  <div class="route-metric">
+                    <span class="route-metric-label">Security</span>
+                    <span class="route-metric-value" id="route-security">TLS &middot; Pinned fingerprint</span>
+                  </div>
+                  <div class="route-metric">
+                    <span class="route-metric-label">Internet required</span>
+                    <span class="route-metric-value route-accent">None (offline)</span>
+                  </div>
+                </div>
+
+                <p class="route-desc" id="route-desc">
+                  Peers appear automatically on your home or office Wi-Fi and
+                  stream directly device-to-device over encrypted TCP.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-row-copy">
+              <span class="mini-eyebrow">Multi-transport</span>
+              <h3>Works even when Wi-Fi won't cooperate.</h3>
+              <p>
+                Router blocking broadcasts? No Wi-Fi at all? Hop keeps devices
+                connected with automatic fallback tools and direct wireless or
+                wired links.
+              </p>
+              <ul class="check-list">
+                <li>Automatic UDP broadcast discovery on port <code>45454</code></li>
+                <li>QR code bootstrap &amp; <code>/24</code> subnet sweep for restricted networks</li>
+                <li>Direct Wi-Fi Direct and USB (AOA) cable transfer fallback</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bento Grid -->
+          <div class="bento-grid">
+            <article class="card bento-card bento-wide">
+              <div class="bento-wide-copy">
+                <span class="mini-eyebrow">Adaptive design</span>
+                <h3>Dark &amp; Light. Crafted for both.</h3>
+                <p>
+                  Tactile depth, crisp hairlines, and dedicated jade-green
+                  accents tuned separately for true dark and bright daylight
+                  surfaces.
+                </p>
+                <div class="swatch-row">
+                  <span class="swatch-pill">
+                    <span class="swatch-dot" style="background: #249A6E" aria-hidden="true"></span>
+                    <span>Dark &middot; <code>#249A6E</code></span>
+                  </span>
+                  <span class="swatch-pill">
+                    <span class="swatch-dot" style="background: #06402B" aria-hidden="true"></span>
+                    <span>Light &middot; <code>#06402B</code></span>
+                  </span>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="bento-theme-btn" type="button">
+                  <span id="bento-theme-label">Switch to Light theme</span>
+                </button>
+              </div>
+
+              <div class="bento-wide-visual">
+                <div class="bento-shot-frame">
+                  <img
+                    class="shot-img shot-dark"
+                    src="./assets/desktop-dark.png"
+                    alt="Hop dark theme appearance"
+                    width="680"
+                    height="440"
+                  />
+                  <img
+                    class="shot-img shot-light"
+                    src="./assets/desktop-light.png"
+                    alt="Hop light theme appearance"
+                    width="680"
+                    height="440"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <article class="card bento-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Verified TLS &amp; BLAKE3</h3>
+              <ul class="check-list check-list-compact">
+                <li>Self-signed TLS with 12-digit pairing confirmation</li>
+                <li>Pinned device fingerprints block DHCP IP spoofing</li>
+                <li>BLAKE3 integrity verification on every transfer</li>
+              </ul>
+            </article>
+
+            <article class="card bento-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <path d="m9 14 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Background clipboard (<code>hopd</code>)</h3>
+              <p>
+                Instant clipboard sync across paired devices with loop
+                protection &mdash; stays ready in the background even when the
+                main window is closed.
+              </p>
+            </article>
+
+            <article class="card bento-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  <path d="M12 11v6"></path>
+                  <path d="m9 14 3-3 3 3"></path>
+                </svg>
+              </div>
+              <h3>Any file, any folder</h3>
+              <p>
+                Send multi-GB ISOs, raw photos, or complete directory trees with
+                persistent queue history and one-tap retry.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Downloads ────────────────────────────────────────────────────── -->
       <section class="section" id="downloads" aria-labelledby="downloads-heading">
         <div class="container">
           <div class="section-header">
             <div class="section-title-group">
-              <span class="section-eyebrow">Direct from GitHub Releases</span>
+              <span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Downloads</span>
               <div class="section-title-row">
-                <h2 id="downloads-heading">Downloads</h2>
-                <span class="release-badge" id="release-meta" hidden></span>
+                <h2 id="downloads-heading">Get Hop</h2>
+                <span class="release-badge" id="release-meta">v0.9.0</span>
               </div>
             </div>
             <a
@@ -415,117 +780,352 @@
         </div>
       </section>
 
-      <section class="section" id="features" aria-labelledby="features-heading">
+      <!-- ── Install Guide ────────────────────────────────────────────────── -->
+      <section class="section" id="guide" aria-labelledby="guide-heading">
         <div class="container">
-          <div class="section-header">
+          <div class="guide-header">
             <div class="section-title-group">
-              <span class="section-eyebrow">Built for privacy &amp; speed</span>
-              <h2 id="features-heading">How Hop works</h2>
+              <span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Guide</span>
+              <h2 id="guide-heading">Up and running in a minute.</h2>
+            </div>
+
+            <div class="tab-bar" role="tablist" aria-label="Install guide platform">
+              <button
+                class="tab-pill is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="guide-android"
+                data-guide-tab="android"
+              >
+                Android
+              </button>
+              <button
+                class="tab-pill"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="guide-linux"
+                data-guide-tab="linux"
+              >
+                Linux
+              </button>
             </div>
           </div>
 
-          <div class="feature-grid">
-            <article class="card feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="2" y1="2" x2="22" y2="22"></line>
-                  <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
-                  <path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path>
-                  <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
-                  <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path>
-                  <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
-                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                </svg>
-              </div>
-              <h3 class="feature-title">Zero Cloud, Zero Account</h3>
-              <p class="feature-desc">
-                Direct peer-to-peer transfers over your local network or cable
-                with no internet or file-size limits.
-              </p>
-            </article>
+          <!-- Android Guide Panel -->
+          <div class="guide-panel" id="guide-android" role="tabpanel">
+            <ol class="step-list">
+              <li class="card step-card">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Download the APK</h3>
+                  <p>
+                    Grab <code>hop-arm64-v8a.apk</code> from the Downloads
+                    section above. Nearly all modern Android phones use
+                    <code>arm64-v8a</code>.
+                  </p>
+                </div>
+              </li>
+              <li class="card step-card">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Allow unknown apps</h3>
+                  <p>
+                    Open the finished download from your browser or Files app.
+                    If Android asks, toggle &ldquo;Allow from this source&rdquo;
+                    and tap <strong>Install</strong>.
+                  </p>
+                </div>
+              </li>
+              <li class="card step-card">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Open Hop &amp; pair</h3>
+                  <p>
+                    Nearby devices appear automatically on Wi-Fi. On locked-down
+                    networks, scan your desktop's QR code from <strong>This
+                    Device</strong> and confirm the 12-digit code.
+                  </p>
+                </div>
+              </li>
+            </ol>
 
-            <article class="card feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
+            <aside class="card guide-side">
+              <span class="mini-eyebrow">Quick reference</span>
+              <h3>Which APK?</h3>
+              <div class="ref-item">
+                <code>arm64-v8a</code>
+                <p>Recommended for almost every phone released since 2017.</p>
               </div>
-              <h3 class="feature-title">Verified TLS Encryption</h3>
-              <p class="feature-desc">
-                Self-signed TLS with 12-digit pairing confirmation, pinned
-                device fingerprints, and BLAKE3 verification.
-              </p>
-            </article>
+              <div class="ref-item">
+                <code>armeabi-v7a</code>
+                <p>For older 32-bit Android phones and tablets.</p>
+              </div>
+              <div class="ref-tip">
+                <strong>Tip:</strong> Pairing works over QR bootstrap even when
+                Wi-Fi broadcast discovery is disabled.
+              </div>
+            </aside>
+          </div>
 
-            <article class="card feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  <path d="M14 14h3v3h-3z"></path>
-                  <path d="M20 14v.01"></path>
-                  <path d="M14 20h3"></path>
-                  <path d="M20 17v3"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">Locked-Down Wi-Fi</h3>
-              <p class="feature-desc">
-                UDP broadcast discovery backed up by QR code bootstrap,
-                remembered address re-probing, and <code>/24</code> subnet sweep.
-              </p>
-            </article>
+          <!-- Linux Guide Panel -->
+          <div class="guide-panel" id="guide-linux" role="tabpanel" hidden>
+            <ol class="step-list">
+              <li class="card step-card">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Download the AppImage</h3>
+                  <p>
+                    Download <code>hop-x86_64.AppImage</code> (single portable
+                    file) or grab <code>hop-linux-x64.zip</code> if you prefer
+                    an extracted folder.
+                  </p>
+                </div>
+              </li>
+              <li class="card step-card">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Make it executable</h3>
+                  <p>
+                    Run the <code>chmod +x</code> command shown on the right, or
+                    enable &ldquo;Executable as Program&rdquo; in your file
+                    manager's Properties window.
+                  </p>
+                </div>
+              </li>
+              <li class="card step-card">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Launch &amp; pair</h3>
+                  <p>
+                    Start Hop and pick your Android device from the left pane.
+                    The <code>hopd</code> daemon keeps clipboard sync and mini
+                    popups ready in the background.
+                  </p>
+                </div>
+              </li>
+            </ol>
 
-            <article class="card feature-card">
-              <div class="feature-icon" aria-hidden="true">
+            <div class="card terminal-card" aria-label="Linux terminal example">
+              <div class="terminal-head">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="terminal-title">bash</span>
+                <button
+                  class="copy-btn"
+                  id="copy-guide-cmd"
+                  type="button"
+                  aria-label="Copy terminal command"
+                >
+                  <svg
+                    class="copy-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    ></path>
+                  </svg>
+                  <span id="copy-guide-label">Copy</span>
+                </button>
+              </div>
+              <pre class="terminal-body"><code id="guide-linux-cmd">chmod +x hop-x86_64.AppImage &amp;&amp; ./hop-x86_64.AppImage</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FAQ ──────────────────────────────────────────────────────────── -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container faq-layout">
+          <div class="faq-intro">
+            <span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FAQ</span>
+            <h2 id="faq-heading">Questions, answered.</h2>
+            <p>
+              Still need help?
+              <a
+                class="text-link"
+                href="https://github.com/malvexplasma/Hop/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Report an issue &rarr;
+              </a>
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="card faq-item" open>
+              <summary>
+                <span>Is Hop really free and completely offline?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Yes. Hop is free with no ads, accounts, telemetry, or cloud
+                relays. Every file and clipboard transfer travels directly
+                between your devices over local Wi-Fi, Wi-Fi Direct, or USB.
+              </div>
+            </details>
+
+            <details class="card faq-item">
+              <summary>
+                <span>Which Android APK should I download?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Choose <code>hop-arm64-v8a.apk</code> &mdash; it works on nearly
+                every modern Android phone. If you have an older 32-bit device
+                and installation fails, try <code>hop-armeabi-v7a.apk</code>.
+              </div>
+            </details>
+
+            <details class="card faq-item">
+              <summary>
+                <span>Why does Android ask about &ldquo;Install unknown apps&rdquo;?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Android shows that permission prompt whenever you install an app
+                directly from a downloaded <code>.apk</code> instead of an app
+                store. Enable it once for your browser or file manager to
+                complete the install.
+              </div>
+            </details>
+
+            <details class="card faq-item">
+              <summary>
+                <span>What if my devices don't appear on Wi-Fi?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Some hotel, office, or locked-down Wi-Fi networks block UDP
+                broadcast discovery. Open <strong>This Device</strong> to scan a
+                QR code, run a <code>/24</code> subnet sweep, or switch to
+                Wi-Fi Direct or a USB cable instead.
+              </div>
+            </details>
+
+            <details class="card faq-item">
+              <summary>
+                <span>Are transfers encrypted on public or shared Wi-Fi?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Yes. Connections use self-signed TLS with a 12-digit pairing
+                confirmation. Once paired, device fingerprints are pinned so a
+                reused IP address can never impersonate your peer, and files are
+                verified with BLAKE3.
+              </div>
+            </details>
+
+            <details class="card faq-item">
+              <summary>
+                <span>How do I run the Linux AppImage?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Run <code>chmod +x hop-x86_64.AppImage &amp;&amp; ./hop-x86_64.AppImage</code>
+                in a terminal, or toggle executable permissions in your file
+                manager and double-click to launch.
+              </div>
+            </details>
+
+            <details class="card faq-item">
+              <summary>
+                <span>How do updates work?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                Download the latest release directly from this page or from
+                GitHub Releases and install the new APK or replace the AppImage.
+                This page automatically updates to show the newest version tag,
+                file sizes, and notes.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Final CTA ────────────────────────────────────────────────────── -->
+      <section class="section final-cta-section">
+        <div class="container">
+          <div class="card final-cta-card">
+            <div class="final-cta-glow" aria-hidden="true"></div>
+            <div class="final-emblem">
+              <img
+                src="./assets/hop-mark.png"
+                alt=""
+                width="30"
+                height="30"
+              />
+            </div>
+            <h2>
+              <span>Drop the cloud.</span>
+              <span class="title-gradient">Keep the speed.</span>
+            </h2>
+            <p>
+              Fast, private file and clipboard transfers between Android and
+              Linux &mdash; zero internet required.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                id="footer-primary-btn"
+                href="https://github.com/malvexplasma/Hop/releases/latest/download/hop-arm64-v8a.apk"
+              >
                 <svg
+                  class="btn-icon"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.8"
+                  stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                  <rect x="8" y="2" width="8" height="4" rx="1"></rect>
-                  <path
-                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
-                  ></path>
-                  <path d="m9 14 2 2 4-4"></path>
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-              </div>
-              <h3 class="feature-title">Multi-Transport &amp; Clipboard</h3>
-              <p class="feature-desc">
-                Works over LAN, Wi-Fi Direct, and USB (AOA), with background
-                clipboard sync via <code>hopd</code>.
-              </p>
-            </article>
+                <span id="footer-primary-label">Download Android APK</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/malvexplasma/Hop/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                All releases
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- ── Footer ─────────────────────────────────────────────────────────── -->
     <footer class="footer">
       <div class="container footer-inner">
         <div class="footer-brand">
@@ -543,6 +1143,10 @@
         </div>
 
         <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#downloads">Downloads</a>
+          <a href="#guide">Guide</a>
+          <a href="#faq">FAQ</a>
           <a
             href="https://github.com/malvexplasma/Hop/releases"
             target="_blank"
