@@ -58,12 +58,6 @@
       security: 'TLS \u00B7 Pinned fingerprint',
       desc: 'Peers appear automatically on your home or office Wi-Fi and stream directly device-to-device over encrypted TCP.',
     },
-    'wifi-direct': {
-      badge: 'Direct',
-      method: 'Peer-to-peer wireless group',
-      security: 'TLS \u00B7 Pinned fingerprint',
-      desc: 'No router needed. Hop creates a direct wireless link between your phone and computer for full offline transfers anywhere.',
-    },
     usb: {
       badge: 'USB',
       method: 'Android Open Accessory (AOA)',

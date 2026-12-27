@@ -6,13 +6,13 @@
     <title>Hop — True Offline File Transfer</title>
     <meta
       name="description"
-      content="Free, true offline file transfer between Android and Linux over local Wi-Fi, Wi-Fi Direct, or USB. No internet, no cloud, no account."
+      content="Free, true offline file transfer between Android and Linux over local Wi-Fi or USB. No internet, no cloud, no account."
     />
     <meta name="theme-color" content="#060606" id="meta-theme-color" />
     <meta property="og:title" content="Hop — True Offline File Transfer" />
     <meta
       property="og:description"
-      content="Send files and clipboards directly between Android and Linux over local Wi-Fi, Wi-Fi Direct, or USB — no internet, no cloud, no account."
+      content="Send files and clipboards directly between Android and Linux over local Wi-Fi or USB — no internet, no cloud, no account."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="./assets/hop-icon.png" />
@@ -144,7 +144,7 @@
 
           <p class="hero-lead">
             True offline file and clipboard transfer between Android and Linux
-            over local Wi-Fi, Wi-Fi Direct, or USB &mdash; no internet, no
+            over local Wi-Fi or USB &mdash; no internet, no
             account, no file-size limits.
           </p>
 
@@ -276,8 +276,8 @@
               <span class="stat-label">Sent to any cloud server</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">3 routes</span>
-              <span class="stat-label">LAN, Wi-Fi Direct &amp; USB</span>
+              <span class="stat-value">Wi-Fi &amp; USB</span>
+              <span class="stat-label">LAN, QR sweep &amp; USB cable</span>
             </div>
             <div class="stat-item">
               <span class="stat-value">12-digit</span>
@@ -391,15 +391,6 @@
                   type="button"
                   role="tab"
                   aria-selected="false"
-                  data-route-tab="wifi-direct"
-                >
-                  Wi-Fi Direct
-                </button>
-                <button
-                  class="tab-pill"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
                   data-route-tab="usb"
                 >
                   USB (AOA)
@@ -450,13 +441,13 @@
               <h3>Works even when Wi-Fi won't cooperate.</h3>
               <p>
                 Router blocking broadcasts? No Wi-Fi at all? Hop keeps devices
-                connected with automatic fallback tools and direct wireless or
-                wired links.
+                connected with QR bootstrap, subnet sweep, and direct USB
+                cable transfers.
               </p>
               <ul class="check-list">
                 <li>Automatic UDP broadcast discovery on port <code>45454</code></li>
                 <li>QR code bootstrap &amp; <code>/24</code> subnet sweep for restricted networks</li>
-                <li>Direct Wi-Fi Direct and USB (AOA) cable transfer fallback</li>
+                <li>Direct USB (AOA) cable transfer fallback with no Wi-Fi required</li>
               </ul>
             </div>
           </div>
@@ -973,7 +964,7 @@
               <div class="faq-answer">
                 Yes. Hop is free with no ads, accounts, telemetry, or cloud
                 relays. Every file and clipboard transfer travels directly
-                between your devices over local Wi-Fi, Wi-Fi Direct, or USB.
+                between your devices over local Wi-Fi or USB.
               </div>
             </details>
 
@@ -1017,7 +1008,7 @@
                 Some hotel, office, or locked-down Wi-Fi networks block UDP
                 broadcast discovery. Open <strong>This Device</strong> to scan a
                 QR code, run a <code>/24</code> subnet sweep, or switch to
-                Wi-Fi Direct or a USB cable instead.
+                connect over a USB cable instead.
               </div>
             </details>
 
