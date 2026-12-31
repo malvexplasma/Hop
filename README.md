@@ -68,3 +68,7 @@ Hop normally discovers peers with UDP broadcast on port `45454`, which some rest
 ## Feedback & Support
 
 Found a bug or have a feature request? Open an issue on **[malvexplasma/Hop/issues](https://github.com/malvexplasma/Hop/issues)**.
+
+## Development Status
+
+Development paused until Wed, 3 March 2027 
