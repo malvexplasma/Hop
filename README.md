@@ -1,6 +1,6 @@
 # Hop
 
-Free, true offline file and clipboard transfer between Android and Linux.
+Free, true offline file and clipboard transfer between Android, Linux, and Windows.
 
 ## Downloads
 
@@ -11,6 +11,11 @@ Download the latest release from the website: **[https://malvexplasma.github.io/
 | **Android (`arm64-v8a`)** | Recommended for most phones | [`hop-arm64-v8a.apk`](https://github.com/malvexplasma/Hop/releases/latest/download/hop-arm64-v8a.apk) |
 | **Android (`armeabi-v7a`)** | Older 32-bit devices | [`hop-armeabi-v7a.apk`](https://github.com/malvexplasma/Hop/releases/latest/download/hop-armeabi-v7a.apk) |
 | **Linux (`x86_64 AppImage`)** | Portable desktop app | [`hop-x86_64.AppImage`](https://github.com/malvexplasma/Hop/releases/latest/download/hop-x86_64.AppImage) |
+| **Windows (`x64` `.exe`)** | Tested in VM only *(not yet tested on real PC)* | [`Hop.exe`](https://github.com/malvexplasma/Hop/releases/latest/download/Hop.exe) |
+| **Windows (`x64` Portable)** | Tested in VM only *(not yet tested on real PC)* | [`hop-windows-x64-portable.zip`](https://github.com/malvexplasma/Hop/releases/latest/download/hop-windows-x64-portable.zip) |
+
+> [!WARNING]
+> **Windows builds (VM-tested only):** The Windows versions have only been tested in a virtual machine so far and have not been tested on a real-world Windows PC yet. If you run into any issues, please [report them here](https://github.com/malvexplasma/Hop/issues).
 
 ## Features
 
@@ -27,7 +32,7 @@ Download the latest release from the website: **[https://malvexplasma.github.io/
 
 1. Download `hop-arm64-v8a.apk` (recommended for most phones) or `hop-armeabi-v7a.apk`.
 2. Open the downloaded `.apk` and allow **Install unknown apps** if prompted.
-3. Launch Hop and pair with your nearby Linux device.
+3. Launch Hop and pair with your nearby Linux or Windows device.
 
 ### Linux
 
@@ -36,6 +41,12 @@ Download `hop-x86_64.AppImage`, make it executable, and run it:
 ```bash
 chmod +x hop-x86_64.AppImage && ./hop-x86_64.AppImage
 ```
+
+### Windows *(VM-tested only)*
+
+1. Download `Hop.exe` or extract `hop-windows-x64-portable.zip`.
+2. Run `Hop.exe` — if Windows SmartScreen appears, click **More info → Run anyway**.
+3. Allow local network access in Windows Firewall when prompted so nearby devices can connect.
 
 ## FAQ & Troubleshooting
 
@@ -68,7 +79,3 @@ Hop normally discovers peers with UDP broadcast on port `45454`, which some rest
 ## Feedback & Support
 
 Found a bug or have a feature request? Open an issue on **[malvexplasma/Hop/issues](https://github.com/malvexplasma/Hop/issues)**.
-
-## Development Status
-
-Development paused until Wed, 3 March 2027 
