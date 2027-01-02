@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Hop</title>
+    <meta
+      name="description"
+      content="Privacy Policy for Hop (com.malvex.hop). True offline file and clipboard transfer with zero analytics, zero crash reporting, and zero tracking."
+    />
+    <meta name="theme-color" content="#060606" id="meta-theme-color" />
+    <link rel="icon" type="image/png" href="../assets/hop-icon.png" />
+    <link rel="apple-touch-icon" href="../assets/hop-icon.png" />
+
+    <script>
+      (function () {
+        var storageKey = 'hop-theme';
+        var theme = null;
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved === 'dark' || saved === 'light') {
+            theme = saved;
+          }
+        } catch (err) {}
+        if (!theme) {
+          theme =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#060606' : '#F6F6F6');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=3" />
+    <style>
+      .policy-main {
+        padding: 120px 0 80px;
+      }
+
+      .policy-shell {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      .policy-header {
+        margin-bottom: 28px;
+      }
+
+      .policy-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .policy-title {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text-primary);
+      }
+
+      .policy-meta {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.94rem;
+        line-height: 1.6;
+      }
+
+      .policy-meta code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.86em;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--code-bg);
+        color: var(--text-primary);
+      }
+
+      .policy-card {
+        background: var(--card-gradient);
+        border: 1px solid var(--hairline);
+        border-radius: 22px;
+        padding: clamp(24px, 4vw, 40px);
+        box-shadow: var(--shadow-card);
+      }
+
+      .policy-lead {
+        margin: 0 0 28px;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--text-secondary);
+      }
+
+      .policy-section {
+        padding-top: 24px;
+        margin-top: 24px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .policy-section:first-of-type {
+        padding-top: 0;
+        margin-top: 0;
+        border-top: none;
+      }
+
+      .policy-section h2 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+      }
+
+      .policy-section p {
+        margin: 0 0 12px;
+        line-height: 1.7;
+        color: var(--text-secondary);
+      }
+
+      .policy-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .policy-section ul {
+        margin: 0;
+        padding-left: 20px;
+        display: grid;
+        gap: 10px;
+        color: var(--text-secondary);
+        line-height: 1.65;
+      }
+
+      .policy-section li strong {
+        color: var(--text-primary);
+      }
+
+      .policy-section a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .policy-section a:hover {
+        text-decoration: underline;
+      }
+
+      .policy-highlight {
+        margin-top: 16px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- ── Floating Glass Pill Navbar ─────────────────────────────────────── -->
+    <header class="nav-wrap">
+      <div class="nav-pill">
+        <div class="nav-left">
+          <a class="brand" href="../" aria-label="Hop home">
+            <img
+              class="brand-icon"
+              src="../assets/hop-mark.png"
+              alt=""
+              width="20"
+              height="20"
+            />
+            <span class="brand-name">Hop</span>
+          </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link" href="../#features">Features</a>
+          <a class="nav-link" href="../#downloads">Downloads</a>
+          <a class="nav-link" href="../#guide">Guide</a>
+          <a class="nav-link" href="../#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-right">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            aria-pressed="true"
+            title="Switch theme"
+          >
+            <svg
+              class="theme-icon theme-icon-sun"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg
+              class="theme-icon theme-icon-moon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+
+          <a class="nav-cta" href="../#downloads">Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="policy-main">
+      <div class="container">
+        <article class="policy-shell">
+          <header class="policy-header">
+            <span class="policy-badge">Zero Tracking &middot; 100% Offline</span>
+            <h1 class="policy-title">Privacy Policy</h1>
+            <p class="policy-meta">
+              <strong>App:</strong> Hop (<code>com.malvex.hop</code>) &middot;
+              <strong>Developer:</strong> Malvex Plasma &middot;
+              <strong>Effective Date:</strong> January 2, 2027
+            </p>
+          </header>
+
+          <div class="policy-card">
+            <p class="policy-lead">
+              Hop is a local, peer-to-peer file and clipboard transfer application built
+              with privacy as a core principle. Your files, clipboard contents, and device
+              activity stay strictly on your own devices.
+            </p>
+
+            <section class="policy-section">
+              <h2>1. No Analytics, Crash Reporting, or Tracking</h2>
+              <p>
+                Hop does <strong>not</strong> collect, store, or transmit personal data,
+                usage analytics, or telemetry of any kind.
+              </p>
+              <ul>
+                <li>
+                  <strong>No crash detectors or telemetry SDKs:</strong> We do
+                  <strong>not</strong> use Firebase Analytics, Firebase Crashlytics,
+                  Google Analytics, Sentry, or any other crash-reporting or telemetry
+                  services.
+                </li>
+                <li>
+                  <strong>No ads or trackers:</strong> Hop contains no advertising SDKs,
+                  tracking pixels, or third-party data brokers.
+                </li>
+                <li>
+                  <strong>No data sharing:</strong> We do not sell, rent, or share any
+                  user data with third parties.
+                </li>
+              </ul>
+              <div class="policy-highlight">
+                Hop requires no account, no sign-in, and no cloud servers to function.
+              </div>
+            </section>
+
+            <section class="policy-section">
+              <h2>2. How Your Data Is Handled</h2>
+              <ul>
+                <li>
+                  <strong>Direct Device-to-Device Transfers:</strong> Files, screenshots,
+                  and clipboard contents are transferred directly between the devices you
+                  choose to connect with over your local network, Wi-Fi Direct, or USB.
+                  Hop does not upload or store your data on developer servers.
+                </li>
+                <li>
+                  <strong>Local Device Storage:</strong> App settings, paired/trusted
+                  device keys, and received files are stored solely on your device.
+                </li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <h2>3. Permissions We Request (and Why)</h2>
+              <p>
+                Hop only requests Android permissions required for its core features. All
+                processing happens locally on your device:
+              </p>
+              <ul>
+                <li>
+                  <strong>Wi-Fi, Nearby Devices, Bluetooth, &amp; USB Accessory:</strong>
+                  Used to discover nearby devices and transfer files or clipboard items
+                  over local Wi-Fi, Wi-Fi Direct, Bluetooth LE, or USB.
+                </li>
+                <li>
+                  <strong>Storage / Media / Photos:</strong> Used only when you pick files
+                  or recent screenshots to send, and to save received files to your device.
+                </li>
+                <li>
+                  <strong>Camera:</strong> Used solely to scan QR codes for device
+                  pairing. No photos or videos are recorded or transmitted.
+                </li>
+                <li>
+                  <strong>Notifications:</strong> Used to display transfer progress,
+                  incoming transfer prompts, and background receiver status.
+                </li>
+                <li>
+                  <strong>Biometrics / Device Credentials:</strong> Used locally via
+                  Android's system prompt when you enable device authentication.
+                </li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <h2>4. Children's Privacy</h2>
+              <p>
+                Hop does not knowingly collect any personal information from anyone,
+                including children under the age of 13.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <h2>5. Changes to This Policy</h2>
+              <p>
+                If this Privacy Policy is updated in the future, the revised version will
+                be published on this page with an updated effective date.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <h2>6. Contact</h2>
+              <p>
+                If you have any questions about this Privacy Policy, you can contact us:
+              </p>
+              <ul>
+                <li>
+                  <strong>Email:</strong>
+                  <a href="mailto:manulapasanwk@gmail.com">manulapasanwk@gmail.com</a>
+                </li>
+                <li>
+                  <strong>GitHub:</strong>
+                  <a
+                    href="https://github.com/malvexplasma/Hop"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    https://github.com/malvexplasma/Hop
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-pill">
+            <img
+              class="footer-icon"
+              src="../assets/hop-mark.png"
+              alt=""
+              width="14"
+              height="14"
+            />
+            <span>Hop</span>
+          </span>
+          <span>&middot; True offline file transfer</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../#features">Features</a>
+          <a href="../#downloads">Downloads</a>
+          <a href="../#faq">FAQ</a>
+          <a
+            href="https://github.com/malvexplasma/Hop/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Releases
+          </a>
+          <a
+            href="https://github.com/malvexplasma/Hop/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Report an Issue
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var storageKey = 'hop-theme';
+        var btn = document.getElementById('theme-toggle');
+        var label = document.getElementById('theme-label');
+        var meta = document.getElementById('meta-theme-color');
+
+        function applyTheme(theme) {
+          document.documentElement.dataset.theme = theme;
+          if (label) label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+          if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#060606' : '#F6F6F6');
+        }
+
+        applyTheme(document.documentElement.dataset.theme || 'dark');
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try {
+              localStorage.setItem(storageKey, next);
+            } catch (err) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

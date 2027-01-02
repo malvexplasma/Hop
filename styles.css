@@ -114,6 +114,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -128,12 +129,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 220ms ease, color 220ms ease;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -142,6 +145,13 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 code {
@@ -196,7 +206,7 @@ code {
   top: -160px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1080px, 145vw);
+  width: min(1080px, 100%);
   height: 620px;
   background:
     radial-gradient(ellipse 46% 42% at 42% 35%, var(--accent-glow) 0%, transparent 70%),
@@ -394,6 +404,76 @@ code {
   background: var(--accent-pressed);
 }
 
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--pill-gradient);
+  border: 1px solid var(--hairline-pill);
+  box-shadow: var(--shadow-pill);
+  color: var(--text-primary);
+  flex-shrink: 0;
+  transition: transform 90ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--pill-gradient-hover);
+  border-color: var(--accent-border);
+}
+
+.mobile-menu-btn:active {
+  transform: scale(0.95);
+}
+
+.mobile-menu-btn .menu-icon-close {
+  display: none;
+}
+
+.mobile-menu-btn[aria-expanded='true'] .menu-icon-open {
+  display: none;
+}
+
+.mobile-menu-btn[aria-expanded='true'] .menu-icon-close {
+  display: block;
+}
+
+.mobile-menu {
+  pointer-events: auto;
+  max-width: 980px;
+  margin: 8px auto 0;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--nav-bg);
+  border: 1px solid var(--hairline-pill);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a:active {
+  background: var(--row-bg-hover);
+  color: var(--accent);
+}
+
 /* ── Shared Typography & Eyebrows ──────────────────────────────────────────── */
 
 .eyebrow {
@@ -449,6 +529,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  max-width: 100%;
   padding: 5px 14px 5px 6px;
   border-radius: 999px;
   background: var(--pill-gradient);
@@ -479,6 +560,7 @@ code {
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
+  flex-shrink: 0;
 }
 
 .hero-title {
@@ -486,7 +568,7 @@ code {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+  font-size: clamp(2rem, 8vw, 4.4rem);
   font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.04em;
@@ -573,8 +655,11 @@ code {
 
 .hero-meta {
   margin: 15px 0 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
@@ -753,6 +838,10 @@ code {
   margin-bottom: 24px;
 }
 
+.section-title-group {
+  min-width: 0;
+}
+
 .section-title-row {
   display: flex;
   align-items: center;
@@ -787,6 +876,7 @@ code {
 /* ── Tactile 3D Cards ──────────────────────────────────────────────────────── */
 
 .card {
+  min-width: 0;
   background: var(--card-gradient);
   border: 1px solid var(--hairline);
   border-radius: 18px;
@@ -803,6 +893,16 @@ code {
   align-items: center;
   padding: 28px 0 48px;
   scroll-margin-top: 84px;
+}
+
+.feature-row > *,
+.bento-wide > *,
+.guide-panel > *,
+.faq-layout > *,
+.step-card > div,
+.route-peer > div,
+.platform-identity > div {
+  min-width: 0;
 }
 
 .feature-row-reverse {
@@ -859,6 +959,8 @@ code {
   border: 1px solid var(--hairline);
   border-radius: 5px;
   padding: 1px 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .check-list-compact {
@@ -984,6 +1086,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -1103,6 +1206,8 @@ code {
   border: 1px solid var(--hairline);
   border-radius: 5px;
   padding: 1px 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .bento-wide {
@@ -1221,6 +1326,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -1416,6 +1522,8 @@ code {
   border: 1px solid var(--hairline);
   border-radius: 5px;
   padding: 1px 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cmd-box {
@@ -1556,6 +1664,8 @@ code {
   border: 1px solid var(--hairline);
   border-radius: 5px;
   padding: 1px 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .guide-side {
@@ -1731,6 +1841,8 @@ code {
   border: 1px solid var(--hairline);
   border-radius: 5px;
   padding: 1px 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* ── Final CTA Card ────────────────────────────────────────────────────────── */
@@ -1891,6 +2003,10 @@ code {
   .nav-links {
     display: none;
   }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1923,11 +2039,16 @@ code {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .tab-pill {
+    min-height: 36px;
+    padding: 6px 13px;
+  }
 }
 
 @media (max-width: 560px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
   .nav-wrap {
@@ -1938,6 +2059,7 @@ code {
   .nav-pill {
     height: 52px;
     padding: 0 8px;
+    gap: 8px;
   }
 
   .theme-label,
@@ -1951,31 +2073,175 @@ code {
     justify-content: center;
   }
 
+  .nav-right {
+    gap: 6px;
+  }
+
   .nav-cta {
     padding: 0 13px;
     font-size: 12.5px;
   }
 
   .hero {
-    padding: 46px 0 32px;
+    padding: 40px 0 28px;
   }
 
-  .route-metrics {
-    grid-template-columns: 1fr;
+  .announce-pill {
+    border-radius: 16px;
+    padding: 6px 12px 6px 8px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .hero-lead {
+    margin-top: 16px;
   }
 
   .hero-actions {
     width: 100%;
     flex-direction: column;
+    margin-top: 24px;
   }
 
   .hero-actions .btn {
     width: 100%;
   }
 
+  .trust-row {
+    gap: 6px 14px;
+  }
+
+  .hero-showcase {
+    margin-top: 32px;
+    gap: 16px;
+  }
+
+  .stats-section {
+    padding: 12px 0 24px;
+  }
+
+  .stats-strip {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .section {
+    padding: 40px 0 24px;
+    scroll-margin-top: 76px;
+  }
+
+  .section-header-stack {
+    margin-bottom: 20px;
+  }
+
+  .feature-row {
+    gap: 20px;
+    padding: 20px 0 32px;
+  }
+
+  .popup-stage {
+    padding: 24px 16px 18px;
+    min-height: 180px;
+    gap: 14px;
+  }
+
+  .route-card {
+    padding: 18px;
+    min-height: 0;
+    gap: 14px;
+  }
+
+  .route-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-card,
   .platform-card,
-  .bento-wide {
-    padding: 20px;
+  .bento-wide,
+  .guide-side {
+    padding: 18px;
+  }
+
+  .step-card {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .dl-primary {
+    border-radius: 16px;
+    padding: 13px 15px;
+  }
+
+  .dl-meta {
+    overflow-wrap: anywhere;
+  }
+
+  .dl-row {
+    flex-wrap: wrap;
+    row-gap: 3px;
+    padding: 11px 13px;
+  }
+
+  .dl-row-label {
+    white-space: normal;
+  }
+
+  .copy-btn {
+    height: 34px;
+    padding: 0 12px;
+  }
+
+  .faq-layout {
+    gap: 24px;
+  }
+
+  .faq-item summary {
+    padding: 14px 16px;
+  }
+
+  .faq-answer {
+    padding: 0 16px 16px;
+  }
+
+  .final-cta-section {
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+
+  .final-cta-card {
+    padding: 36px 20px;
+  }
+
+  .footer {
+    padding: 22px 0 30px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer-links {
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    padding: 0 11px 0 9px;
+    font-size: 13.5px;
+  }
+
+  .nav-cta {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .stats-strip {
+    grid-template-columns: 1fr;
   }
 }
 
