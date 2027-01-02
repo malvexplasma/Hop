@@ -40,15 +40,6 @@
       width: 368,
       height: 132,
     },
-    'low-storage': {
-      src: './assets/popup-low-storage-dark.png',
-      tone: 'dark',
-      alt: 'Hop mini popup showing low storage warning before receiving a large ISO file',
-      caption:
-        'Low-storage guard checks free disk space before accepting multi-GB transfers.',
-      width: 368,
-      height: 132,
-    },
   };
 
   var ROUTE_STATES = {
